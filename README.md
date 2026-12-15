@@ -45,8 +45,8 @@ DEMO 具备这些可交互能力：
 
 **虚构示例产物预览**（均由 `gen_demo.py` 自动生成，点开即可在浏览器交互）：
 
-- [`examples/generic/demo_preview.html`](examples/generic/demo_preview.html) — golden example：客户管理 / 订单管理 / 财务对账 3 模块
-- [`examples/generic/demo_simulated.html`](examples/generic/demo_simulated.html) — 演示样例：项目管理 / 任务协作 / 审批中心 / 报表看板 4 模块（含审批流）
+- [`examples/demo_preview.html`](examples/demo_preview.html) — golden example：客户管理 / 订单管理 / 财务对账 3 模块
+- [`examples/demo_simulated.html`](examples/demo_simulated.html) — 演示样例：项目管理 / 任务协作 / 审批中心 / 报表看板 4 模块（含审批流）
 
 > 示例业务场景、字段、数据全部虚构，仅供参考，不对应任何真实客户，也不取自任何真实项目的代码或界面。界面为交互确认用途，不追求美术；客户只确认信息完整性与逻辑准确性。
 
@@ -166,9 +166,9 @@ Skill 用 PLAN 模式给出文字方案（模块划分、数据流转、审批�
 
 Gate 通过后，按 `prompts/dev-spec.md` 的统一框架开发：逐模块建「模块开发卡」→ 统一前后端分层结构 → 遵守编码/接口/权限/MOCK 规范 → 先打通 1 条 P0 主链路 MVP → 逐模块解锁。此阶段可选用仓库内的底座模板：
 
-- `templates/web-vue-springboot/` — 国内私有部署底座（Vue3 + Spring Boot + MySQL）
-- `templates/web-cloudflare/` — 海外边缘部署底座（Cloudflare / Railway / Vercel）
-- `templates/workflow-feishu/` — 无网页的飞书 + Codex/WorkBuddy 自动化体系形态
+- `templates/web-vue-springboot.md` — 国内私有部署底座（Vue3 + Spring Boot + MySQL）
+- `templates/web-cloudflare.md` — 海外边缘部署底座（Cloudflare / Railway / Vercel）
+- `templates/workflow-feishu.md` — 无网页的飞书 + Codex/WorkBuddy 自动化体系形态
 
 开发中遇到任何不确定（字段来源、枚举、审批人、权限边界…）都会**主动提问**，一次 ≤3 个、带默认建议，确认后才落地，每轮都给你看得见的进展。
 
@@ -198,7 +198,7 @@ Gate 通过后，按 `prompts/dev-spec.md` 的统一框架开发：逐模块建�
 | `scripts/git_auto.py` | commit / 打标签 / 日志 / 回退 + 敏感文件拦截 | `python scripts/git_auto.py commit -m "加客户模块" --tag demo-v2` |
 | `scripts/sync_deploy.py` | 部署配置 / Webhook 脚本 / push 同步 | `python scripts/sync_deploy.py config --target domestic` |
 
-**模块卡契约**（`registry/module-card.schema.json`）：每个模块统一抽象成「使用者 / 输入 / 输出 / 流转 / 审批 / 权限 / 外部依赖 / 字段 / 按钮」，与具体业务无关。这是驱动 DEMO 生成与后续开发的中间产物。参考 [`examples/generic/module-cards.sample.json`](examples/generic/module-cards.sample.json)。
+**模块卡契约**（`registry/module-card.schema.json`）：每个模块统一抽象成「使用者 / 输入 / 输出 / 流转 / 审批 / 权限 / 外部依赖 / 字段 / 按钮」，与具体业务无关。这是驱动 DEMO 生成与后续开发的中间产物。参考 [`examples/module-cards.sample.json`](examples/module-cards.sample.json)。
 
 ---
 
@@ -228,12 +228,12 @@ enterprise-workbench-builder/
 │   ├── gen_demo.py
 │   ├── git_auto.py
 │   └── sync_deploy.py
-├── templates/                    # 开发轮底座索引
-│   ├── html-demo/                #   HTML DEMO 说明
-│   ├── web-vue-springboot/       #   国内栈底座
-│   ├── web-cloudflare/           #   海外栈底座
-│   └── workflow-feishu/          #   飞书自动化体系形态
-└── examples/generic/             # 虚构通用示例（仅供参考，非真实项目）
+├── templates/                    # 开发轮底座索引（扁平文件，无三级嵌套）
+│   ├── html-demo.md              #   HTML DEMO 说明
+│   ├── web-vue-springboot.md     #   国内栈底座
+│   ├── web-cloudflare.md         #   海外栈底座
+│   └── workflow-feishu.md        #   飞书自动化体系形态
+└── examples/                     # 虚构通用示例（仅供参考，非真实项目）
     ├── README.md
     ├── module-cards.sample.json
     ├── module-cards.simulated.json

@@ -5,7 +5,7 @@
 ## 生成步骤
 
 1. 取立项 Q1（国内 / 海外）+ Q2（实现形态：网页工作台 / 飞书自动化 / 两者结合）的结果
-   - 若 Q2 = 飞书自动化 → 无需云服务器，直接走 `templates/workflow-feishu/` + `server-setup-guide.md` 飞书段
+   - 若 Q2 = 飞书自动化 → 无需云服务器，直接走 `templates/workflow-feishu.md` + `server-setup-guide.md` 飞书段
    - 若 Q2 = 网页工作台 / 两者结合 → 继续下面的选型
 2. **联网核实**：国内→腾讯云/阿里云官网轻量服务器+COS/OSS+备案最新价；海外→Railway/Cloudflare/Vercel 官网定价页
 3. 读 `registry/deploy-presets.json` 拿结构，用核实后的数据替换价格锚点

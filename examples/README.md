@@ -20,8 +20,8 @@
 3. **模块卡**：按通用场景写 3 张卡，字段/按钮/审批/权限齐全（见 json）
 4. **生成 DEMO**：
    ```bash
-   python scripts/gen_demo.py examples/generic/module-cards.sample.json \
-     -o examples/generic/demo_preview.html --name "通用业务工作台"
+   python scripts/gen_demo.py examples/module-cards.sample.json \
+     -o examples/demo_preview.html --name "通用业务工作台"
    ```
 5. **客户看 DEMO 反馈**：例如"订单管理加个'预计交付日'字段"→ 改 json → 重跑 → `git_auto.py commit --tag demo-v2`
 6. **过准入 Gate**：DEMO 确认后，按 `prompts/backend-gate.md` 逐项核对必备信息，全绿才进入后端开发

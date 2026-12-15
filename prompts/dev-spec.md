@@ -46,7 +46,7 @@ Gate 全绿后，把清单结果直接转成开发输入，逐模块建立 `模�
 ```
 
 ### 飞书自动化形态
-- 飞书多维表格（输入表/结果表/配置表）+ Skill 执行指令 + Webhook/定时任务；结构与权限规范同上（见 `templates/workflow-feishu/`）。
+- 飞书多维表格（输入表/结果表/配置表）+ Skill 执行指令 + Webhook/定时任务；结构与权限规范同上（见 `templates/workflow-feishu.md`）。
 
 ---
 

@@ -42,7 +42,7 @@ metadata:
 |---|---|
 | 只有想法 / 第一次来 | → **Round 0 立项五问**（读 `prompts/q1-kickoff.md`） |
 | 给了资料文件夹路径 | → Round 0 后接 `scripts/read_intake.py` 自读 + 只追缺口 |
-| 已确认模块、要方案 | → **Round 1** 读 `prompts/plan-mode.md` + `templates/html-demo/` 出双产物 |
+| 已确认模块、要方案 | → **Round 1** 读 `prompts/plan-mode.md` + `templates/html-demo.md` 出双产物 |
 | 看了 DEMO 提反馈 | → **Round 2..N** 读 `prompts/demo-feedback.md`，改产物 + 自动 Git 提交 |
 | 确认"前端和方案 OK" | → **准入检查** 读 `prompts/backend-gate.md` 逐项核对，全绿才进 Round N+1 |
 |  Gate 全绿 / 要开发后端 | → **Round N+1** 前后端开发，读 `prompts/dev-spec.md` 规范 + 生成项目 AGENTS.md 逐模块授权 |
@@ -90,7 +90,7 @@ Round 0 只问这五个必备项（都是是/否或一句话即可）：
   - scripts/*.py        需要执行时才读，命令见各脚本 --help
   - templates/*         生成底座时复制，不逐个通读
   - AGENTS.md           进入开发轮后，作为生成项目的宪法模板
-  - examples/generic/  缺参考时看 golden example（虚构通用示例，仅供参考）
+  - examples/           缺参考时看 golden example（虚构通用示例，仅供参考）
 ```
 
 **绝不允许把 START.md 或所有脚本一次性塞进上下文。**
@@ -102,5 +102,5 @@ Round 0 只问这五个必备项（都是是/否或一句话即可）：
 - 不做美术设计——DEMO 自行设计界面，客户只确认交互逻辑与信息完整性。
 - 不预设业务清单——客户说什么模块就做什么，跨部门同样支持。
 - 不收明文密钥、不编造客户数据/效果数字、不把 DEMO 假数据说成真实跑通。
-- 无网页形态（飞书+Codex/WorkBuddy 自动化）走 `templates/workflow-feishu/`，同样遵守逐模块授权与决策日志。
+- 无网页形态（飞书+Codex/WorkBuddy 自动化）走 `templates/workflow-feishu.md`，同样遵守逐模块授权与决策日志。
 - 每次输出采购/价格前联网核实；涉及付费先报预算护栏。
