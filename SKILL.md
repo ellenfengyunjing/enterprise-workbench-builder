@@ -2,12 +2,12 @@
 name: enterprise-workbench-builder
 description: 把一个企业老板脑子里的业务自动化想法，通过极简提问 + 看得见的 DEMO + 持续反馈迭代，快速落地成一套真正能跑、能部署上线的前后端工作台（或基于 Codex/WorkBuddy+飞书的无网页自动化体系）。业务模块完全跟随客户——跨境（选品/Listing/广告/订单/物流/客服）、人事、财务、仓储、审批等任意部门模块都支持，不内置固定业务清单。核心流程：立项五问（国内/海外用？想做成网页工作台/飞书自动化/两者结合？哪些模块？有无参考链接或截图？有无资料文件夹？）→ 立即给出国内/海外部署决策与云服务器采购配置清单 → 用 PLAN 模式出文字方案 + 一个单文件可点击的 HTML 交互 DEMO（假数据，本地双击即开）→ 客户看效果提反馈，每轮改方案改 DEMO 并自动 Git 提交打标签（demo-v2…）→ 对照「后端开发准入 Gate」逐项核对功能/交互/数据流/权限等必备信息，全绿才开发后端与数据库 → 如需客户自配云服务器，输出 step-by-step 详细教程与"该提供什么给我"清单 → 上线后自动同步云服务器、可自然语言回退版本。提问极简（立项一次问 5 个必备项，迭代每轮≤3个，都是是/否或一句话），能自己查/读/联网解决的不问，不确定就提问确认，每轮都产出客户看得见的东西。Use when the user wants 企业工作台 / 业务自动化系统 / 内部管理系统 / 跨境运营工作台 / 按业务需求快速搭一个带前后端可上线的网站 / 把需求文档变成可交互 DEMO / 无网页的飞书+Codex自动化体系, or says 帮我快速做一个XX管理系统、给客户搭一套工作台、根据业务流程做自动化.
 license: Proprietary - 内部交付资产，商用需授权，禁止转售 Skill 包本身。
+version: "1.1.0"
+display_name: "企业工作台速造"
+display_name_en: "Enterprise Workbench Builder"
+description_zh: "通用企业工作台/业务自动化系统速造引擎。借鉴 a7s-builder 的'愿望→计划→DEMO→定制→上线'引导协议与企业工作台交付沉淀的 Harness 基因（10表锁定/逐模块授权/先验收后实现/按钮↔Skill解耦/MOCK分级/权限denyAll/决策日志）。最大特点：前端先行——写任何后端代码前，先给文字方案 + 单文件可点击 HTML DEMO 让客户确认交互逻辑，边看边改边迭代；部署前置——第一步就按国内/海外分流给出云服务器采购配置（国内腾讯云/阿里云轻量+COS/OSS+ICP备案，海外Railway/Cloudflare/Vercel）并联网核对最新价格；全程 Git 版本管理 + 每改必提交打标签 + Webhook 自动同步云 + 自然语言回退。分为无状态引导（本SKILL）与生成项目自带的活文档 AGENTS.md（Harness宪法），跨会话不丢上下文。"
+description_en: "Turn a business owner's idea into a real, deployable full-stack workbench through minimal questions, a clickable HTML demo, and continuous feedback iterations. Business modules follow the customer (cross-border, HR, finance, warehouse, approvals—anything), no fixed catalog. Flow: 5-question kickoff (region, delivery form, modules, reference links/screenshots, materials) → deployment decision + cloud checklist → PLAN-mode spec + interactive HTML demo → iterative feedback with auto Git tags → backend only after a strict readiness gate (function/interaction/data-flow/permissions all confirmed) → step-by-step cloud server guide when needed → auto-deploy + natural-language rollback."
 metadata:
-  display_name: "企业工作台速造"
-  display_name_en: "Enterprise Workbench Builder"
-  description_zh: "通用企业工作台/业务自动化系统速造引擎。借鉴 a7s-builder 的'愿望→计划→DEMO→定制→上线'引导协议与企业工作台交付沉淀的 Harness 基因（10表锁定/逐模块授权/先验收后实现/按钮↔Skill解耦/MOCK分级/权限denyAll/决策日志）。最大特点：前端先行——写任何后端代码前，先给文字方案 + 单文件可点击 HTML DEMO 让客户确认交互逻辑，边看边改边迭代；部署前置——第一步就按国内/海外分流给出云服务器采购配置（国内腾讯云/阿里云轻量+COS/OSS+ICP备案，海外Railway/Cloudflare/Vercel）并联网核对最新价格；全程 Git 版本管理 + 每改必提交打标签 + Webhook 自动同步云 + 自然语言回退。分为无状态引导（本SKILL）与生成项目自带的活文档 AGENTS.md（Harness宪法），跨会话不丢上下文。"
-  description_en: "Turn a business owner's idea into a real, deployable full-stack workbench through minimal questions, a clickable HTML demo, and continuous feedback iterations. Business modules follow the customer (cross-border, HR, finance, warehouse, approvals—anything), no fixed catalog. Flow: 5-question kickoff (region, delivery form, modules, reference links/screenshots, materials) → deployment decision + cloud checklist → PLAN-mode spec + interactive HTML demo → iterative feedback with auto Git tags → backend only after a strict readiness gate (function/interaction/data-flow/permissions all confirmed) → step-by-step cloud server guide when needed → auto-deploy + natural-language rollback."
-  version: 1.0.0
   author: Ellen
   category: automation
   visibility: internal
