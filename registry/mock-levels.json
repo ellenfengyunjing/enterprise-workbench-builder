@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "MOCK 四级规范",
-  "description": "所有产物强制标注 mockLevel，绝不把 MOCK 说成真实跑通。沿用小清工作台的 MOCK 分级基因。",
+  "description": "所有产物强制标注 mockLevel，绝不把 MOCK 说成真实跑通。采用企业工作台交付沉淀的 MOCK 分级规范。",
   "levels": [
     {
       "level": "L0",

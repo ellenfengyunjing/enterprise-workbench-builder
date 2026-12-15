@@ -1,6 +1,6 @@
 # 模板：国内栈底座（Vue3 + Spring Boot + MySQL）
 
-> 用于国内部署形态。实体代码来自小清跨境工作台（脱敏底座），此处只做索引与复用指引，不复制全部源码。
+> 用于国内部署形态。此处只做技术栈索引与复用指引，**不内置、不复制任何真实项目的代码或界面**；底座由 Agent 按客户确认的规范现场生成。
 
 ## 技术栈（确认后锁定，写入项目 AGENTS.md §0）
 - 前端：Vue3 + Vite + Element Plus
@@ -9,9 +9,10 @@
 - 鉴权：JWT（管理员/普通成员两类角色）
 - 文件：腾讯云 COS / 阿里云 OSS（私有桶）
 
-## 实体底座位置（内部参考，不随 Skill 分发）
-- 参考实现：内部资产中心「小清跨境自动化工作台」项目包 / AI-Cross-Border
-- 关键文档：docs/database-design.md（10表基线）、docs/module-roadmap.md、docs/skill-button-mapping.md、AGENTS.md
+## 底座生成约定（由 Agent 现场产出，不随 Skill 分发）
+- 本模板只约定技术栈与规范，不含任何真实项目源码
+- 开发轮由 Agent 按客户确认的模块卡与 AGENTS.md 宪法现场生成骨架与文档
+- 关键产物：docs/database-design.md（基线表设计）、docs/module-roadmap.md、docs/skill-button-mapping.md、AGENTS.md
 
 ## 复用基因（必须继承）
 1. **10 表基线**：基础表（用户/配置/文件/任务）+ 业务表按需新增；迁移只增不改

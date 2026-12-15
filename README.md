@@ -24,9 +24,9 @@
 
 ## 效果展示
 
-### 1. 立项三问后，立刻出部署决策 + 采购清单
+### 1. 立项五问后，立刻出部署决策 + 采购清单
 
-客户只回答三个是/否或一句话的问题（国内/海外用？哪些模块？有无资料文件夹？），Skill 当场给出带价格锚点、备案提醒、版本管理方案的部署看板。价格锚点会在输出前联网核实官方文档。
+客户只回答五个是/否或一句话的必备问题（国内/海外用？想做成网页/飞书自动化/两者结合？哪些模块？有无参考链接或截图？有无资料文件夹？），Skill 当场给出实现形态决策 + 带价格锚点、备案提醒、版本管理方案的部署看板。价格锚点会在输出前联网核实官方文档。
 
 ### 2. 先出方案 + 可点击的 HTML 交互 DEMO（前端先行）
 
@@ -43,20 +43,28 @@ DEMO 具备这些可交互能力：
 | 角色视角切换 | 管理员 / 普通成员 / 运营 / 老板，验证权限设计 |
 | MOCK=L0 角标 | 强制声明是假数据，绝不冒充真实跑通 |
 
-**真实产物预览**（点开即可在浏览器交互）：
+**虚构示例产物预览**（均由 `gen_demo.py` 自动生成，点开即可在浏览器交互）：
 
-- [`examples/xiaoqing/demo_preview.html`](examples/xiaoqing/demo_preview.html) — golden example：竞品集合 / 选品调研 / Listing 生成 3 模块
-- [`examples/xiaoqing/demo_simulated.html`](examples/xiaoqing/demo_simulated.html) — 演示样例：亚马逊运营 / 货代管理 / 物流管理 / 财务对账 4 模块（含审批流）
+- [`examples/generic/demo_preview.html`](examples/generic/demo_preview.html) — golden example：客户管理 / 订单管理 / 财务对账 3 模块
+- [`examples/generic/demo_simulated.html`](examples/generic/demo_simulated.html) — 演示样例：项目管理 / 任务协作 / 审批中心 / 报表看板 4 模块（含审批流）
 
-> 界面为交互确认用途，不追求美术；客户只确认信息完整性与逻辑准确性。
+> 示例业务场景、字段、数据全部虚构，仅供参考，不对应任何真实客户，也不取自任何真实项目的代码或界面。界面为交互确认用途，不追求美术；客户只确认信息完整性与逻辑准确性。
 
 ### 3. 客户提反馈 → 每轮改 DEMO + 自动 Git 打标签
 
-客户说「加个客户管理模块」「货代比价要老板审批」，Skill 改方案 + DEMO，自动 `git commit` 并打标签（`demo-v2` / `demo-v3`…），每轮都有客户看得见的产物，绝不空转。
+客户说「加个客户管理模块」「订单提交要主管审批」，Skill 改方案 + DEMO，自动 `git commit` 并打标签（`demo-v2` / `demo-v3`…），每轮都有客户看得见的产物，绝不空转。
 
-### 4. 确认后开发 → 上线 → 自动同步 + 自然语言回退
+### 4. 开发前强制准入 Gate —— 想清楚才动手
 
-前后端逻辑确认后才进入开发；上线时给出云服务器的照做清单，push 触发 Webhook 自动部署。客户说「回退到上一版」，Skill 即回滚并同步。
+客户说"可以了"后不急着写代码，而是按五大域 25 项逐条核对：功能范围、前端交互、后端数据流、账号权限、部署与密钥。**全部确认、形成完整认知才开发**；有缺口就只问几项、补齐再放行。从根上避免"带着空洞开工、做到一半返工"。
+
+### 5. 云服务器配置详细教程 —— 客户自配也能照着做
+
+需要客户自己买服务器/配域名/备案时，输出逐屏照做的 step-by-step 教程，并明确「该发给我什么」（公网 IP、环境版本、库名、域名…）与「不要发给我」（密码、密钥、token…）两份清单——客户在后台自己填密钥，只把非敏感信息交给我。
+
+### 6. 确认后按规范开发 → 上线 → 自动同步 + 自然语言回退
+
+Gate 通过后按统一前后端开发规范与框架落地（逐模块开发卡、分层结构、按钮↔逻辑解耦、权限 denyAll、MOCK 分级），不确定就提问、确认后再写；上线 push 触发 Webhook 自动部署，客户说「回退到上一版」即回滚并同步。
 
 ---
 
@@ -92,19 +100,21 @@ git clone https://github.com/ellenfengyunjing/enterprise-workbench-builder.git \
 
 ## 使用教程（完整一轮流程）
 
-### Round 0 · 立项三问
+### Round 0 · 立项五问
 
 直接对 Agent 说：
 
 > 帮我给客户做一个 XX 工作台
 
-Skill 只问三个问题：
+Skill 只问五个必备问题：
 
 1. **给谁用？** 国内 / 海外
-2. **做哪些模块？** 说名字即可，如"客户管理、订单、对账、审批"
-3. **有现成资料吗？** 有 → 放进一个文件夹告诉我路径；没有 → 回复"没有"
+2. **想做成什么形式？** 网页工作台 / 飞书+Codex/WorkBuddy 自动化 / 两者结合 / 不确定
+3. **做哪些模块？** 说名字即可，如"客户管理、订单、对账、审批"
+4. **有参考的网页链接或截图吗？** 有 → 发链接或放进文件夹；没有 → 回复"没有"（只借鉴信息组织，不会抄真实项目代码/界面）
+5. **有现成资料吗？** 有 → 放进一个文件夹告诉我路径；没有 → 回复"没有"
 
-回答后 Skill 立刻输出：部署决策 + 云服务器采购配置清单 + 模块清单草案。**不会**在此时追问字段细节或索要账号密码。
+回答后 Skill 立刻输出：实现形态决策 + 部署决策 + 云服务器采购配置清单 + 模块清单草案。**不会**在此时追问字段细节或索要账号密码。
 
 > 若有资料文件夹，Skill 会执行 `python scripts/read_intake.py <文件夹路径>`，自动读完所有文档，输出「理解摘要 + 待确认缺口清单（≤5 项）」，只追问缺口，不让你重复填表。
 
@@ -115,7 +125,7 @@ Skill 用 PLAN 模式给出文字方案（模块划分、数据流转、审批�
 打开 DEMO，按你（或客户）的真实想法提反馈，例如：
 
 - 「加一个客户管理模块」
-- 「货代比价要能多人审批」
+- 「订单提交要能多人审批」
 - 「物流状态不用审批，但要能导出 Excel」
 - 「财务对账还要加上平台手续费字段」
 
@@ -136,17 +146,42 @@ Skill 用 PLAN 模式给出文字方案（模块划分、数据流转、审批�
 
 循环直到客户确认「前端和方案 OK」。
 
-### Round N+1 · 前后端开发
+### 开发前 · 后端准入 Gate（强制）
 
-客户确认后才进入开发。Skill 读取生成项目的 `AGENTS.md`（宪法），逐模块授权、先验收后实现。此阶段可选用仓库内的底座模板：
+客户说"可以了/开始做"后，**不会立刻写代码**。Skill 先按 `prompts/backend-gate.md` 逐项核对五大域 25 项必备信息：
+
+| 域 | 核对什么 |
+|---|---|
+| A 功能范围 | 模块冻结、使用者、输入输出、主链路、验收点 |
+| B 前端交互 | DEMO 已确认、字段、按钮动作、审批状态机、参考处理 |
+| C 后端数据流 | 字段来源、模块流转、存储迁移、外部依赖、数据口径 |
+| D 账号权限 | 角色、模块级+对象级权限、审批权限、denyAll |
+| E 部署与密钥 | 形态/技术栈锁定、部署责任、密钥方案、预算护栏 |
+
+- **全绿** → 输出《准入判定表》+ 逐模块授权，进入开发
+- **有缺项** → 不开发，只问 ≤3 个缺口，补齐后重跑 Gate
+- 目的：确保对业务功能、前端交互、后端数据流、账号权限有**完整、无歧义的认知**后才动手，避免返工
+
+### Round N+1 · 前后端开发（按规范框架）
+
+Gate 通过后，按 `prompts/dev-spec.md` 的统一框架开发：逐模块建「模块开发卡」→ 统一前后端分层结构 → 遵守编码/接口/权限/MOCK 规范 → 先打通 1 条 P0 主链路 MVP → 逐模块解锁。此阶段可选用仓库内的底座模板：
 
 - `templates/web-vue-springboot/` — 国内私有部署底座（Vue3 + Spring Boot + MySQL）
 - `templates/web-cloudflare/` — 海外边缘部署底座（Cloudflare / Railway / Vercel）
 - `templates/workflow-feishu/` — 无网页的飞书 + Codex/WorkBuddy 自动化体系形态
 
+开发中遇到任何不确定（字段来源、枚举、审批人、权限边界…）都会**主动提问**，一次 ≤3 个、带默认建议，确认后才落地，每轮都给你看得见的进展。
+
+### 上线 · 客户自配云服务器详细教程
+
+若服务器/域名/备案需客户本人操作，`prompts/server-setup-guide.md` 会输出**逐屏照做教程**（腾讯云轻量 / Railway / Cloudflare / 飞书形态四选一），并明确两份清单：
+
+- ✅ **该发给我什么**：公网 IP、OS/环境版本、库名与库用户名、桶名/地域/域名、仓库地址、环境变量名清单
+- ❌ **不要发给我**：服务器/数据库密码、SecretKey、token、验证码、`.env` 内容——你在后台自己填，我只给变量名与填写说明
+
 ### 上线与运维
 
-- 部署指代：`python scripts/sync_deploy.py config --target domestic|overseas` 生成采购与配置清单，`webhook` 子命令给出自动部署脚本。
+- 部署：`python scripts/sync_deploy.py config --target domestic|overseas` 生成采购与配置清单，`webhook` 子命令给出自动部署脚本。
 - 回退：直接说「回退到上一版」，Skill 执行 `python scripts/git_auto.py rollback --last`，再同步云端。
 - 密钥：只填在云厂商后台的 Variables / 机密文件里，**绝不进代码、不发给我**。
 
@@ -163,7 +198,7 @@ Skill 用 PLAN 模式给出文字方案（模块划分、数据流转、审批�
 | `scripts/git_auto.py` | commit / 打标签 / 日志 / 回退 + 敏感文件拦截 | `python scripts/git_auto.py commit -m "加客户模块" --tag demo-v2` |
 | `scripts/sync_deploy.py` | 部署配置 / Webhook 脚本 / push 同步 | `python scripts/sync_deploy.py config --target domestic` |
 
-**模块卡契约**（`registry/module-card.schema.json`）：每个模块统一抽象成「使用者 / 输入 / 输出 / 流转 / 审批 / 权限 / 外部依赖 / 字段 / 按钮」，与具体业务无关。这是驱动 DEMO 生成与后续开发的中间产物。参考 [`examples/xiaoqing/module-cards.sample.json`](examples/xiaoqing/module-cards.sample.json)。
+**模块卡契约**（`registry/module-card.schema.json`）：每个模块统一抽象成「使用者 / 输入 / 输出 / 流转 / 审批 / 权限 / 外部依赖 / 字段 / 按钮」，与具体业务无关。这是驱动 DEMO 生成与后续开发的中间产物。参考 [`examples/generic/module-cards.sample.json`](examples/generic/module-cards.sample.json)。
 
 ---
 
@@ -176,11 +211,14 @@ enterprise-workbench-builder/
 ├── AGENTS.md                     # 生成项目自带的「活文档宪法」模板
 ├── README.md                     # 本文件
 ├── prompts/                      # 各轮次引导话术（按需加载）
-│   ├── q1-kickoff.md             #   立项三问
+│   ├── q1-kickoff.md             #   立项五问
 │   ├── q2-incremental.md         #   渐进追问（只追缺口）
 │   ├── plan-mode.md              #   PLAN 模式出方案
 │   ├── demo-feedback.md          #   DEMO 反馈迭代
-│   └── deploy-guide.md           #   部署指引
+│   ├── backend-gate.md           #   ★ 后端开发准入 Gate（五大域25项，全绿才开工）
+│   ├── dev-spec.md               #   ★ 前后端开发规范与框架（Gate 后执行）
+│   ├── server-setup-guide.md     #   ★ 云服务器配置 step-by-step 教程（客户自配时）
+│   └── deploy-guide.md           #   部署选型与报价
 ├── registry/                     # 决策数据与契约（程序读取，不进上下文）
 │   ├── deploy-presets.json       #   国内/海外部署预设与价格锚点
 │   ├── module-card.schema.json   #   模块卡契约
@@ -195,7 +233,7 @@ enterprise-workbench-builder/
 │   ├── web-vue-springboot/       #   国内栈底座
 │   ├── web-cloudflare/           #   海外栈底座
 │   └── workflow-feishu/          #   飞书自动化体系形态
-└── examples/xiaoqing/            # 脱敏 golden example
+└── examples/generic/             # 虚构通用示例（仅供参考，非真实项目）
     ├── README.md
     ├── module-cards.sample.json
     ├── module-cards.simulated.json

@@ -1,0 +1,100 @@
+{
+  "_meta": {
+    "project": "通用演示 · 项目协同工作台",
+    "note": "仅用于演示多模块+审批流的流程体验，业务场景与数据均为虚构，不对应任何真实客户。",
+    "mock_level": "L0"
+  },
+  "modules": [
+    {
+      "module_id": "project",
+      "name": "项目管理",
+      "priority": "P0",
+      "owner_roles": ["项目经理", "成员"],
+      "inputs": ["手工录入", "Excel 导入"],
+      "outputs": ["项目看板", "进度汇总"],
+      "flow": {"from": [], "to": ["任务协作"], "trigger": "manual"},
+      "fields": [
+        {"key": "name", "label": "项目名称", "type": "text", "required": true, "source": "手工录入"},
+        {"key": "dept", "label": "所属部门", "type": "select", "options": ["研发", "市场", "运营", "行政"], "source": "手工录入"},
+        {"key": "budget", "label": "预算", "type": "money", "source": "手工录入"},
+        {"key": "status", "label": "状态", "type": "status", "source": "系统自动"}
+      ],
+      "buttons": [
+        {"key": "project.add", "label": "新建项目", "triggers": "录入项目信息→写入项目表"},
+        {"key": "project.board", "label": "查看看板", "triggers": "按状态汇总→生成进度看板"}
+      ],
+      "approval": {"required": false},
+      "permissions": {"view": ["管理员", "普通成员"], "edit": ["管理员", "项目经理"]},
+      "external_deps": [],
+      "mock_level": "L0"
+    },
+    {
+      "module_id": "task",
+      "name": "任务协作",
+      "priority": "P0",
+      "owner_roles": ["成员", "项目经理"],
+      "inputs": ["项目管理", "手工录入"],
+      "outputs": ["任务列表", "我的待办"],
+      "flow": {"from": ["项目管理"], "to": ["审批中心"], "trigger": "manual"},
+      "fields": [
+        {"key": "title", "label": "任务标题", "type": "text", "required": true, "source": "手工录入"},
+        {"key": "project", "label": "所属项目", "type": "select", "options": ["示例项目A", "示例项目B"], "source": "来自项目管理"},
+        {"key": "owner", "label": "负责人", "type": "text", "source": "手工录入"},
+        {"key": "status", "label": "状态", "type": "status", "source": "系统自动"}
+      ],
+      "buttons": [
+        {"key": "task.add", "label": "新建任务", "triggers": "录入任务→指派负责人→写入任务表"},
+        {"key": "task.done", "label": "标记完成", "triggers": "状态→已完成, 通知项目负责人"}
+      ],
+      "approval": {"required": false},
+      "permissions": {"view": ["管理员", "普通成员"], "edit": ["管理员", "成员"]},
+      "external_deps": [],
+      "mock_level": "L0"
+    },
+    {
+      "module_id": "approval",
+      "name": "审批中心",
+      "priority": "P0",
+      "owner_roles": ["成员", "主管"],
+      "inputs": ["任务协作", "手工录入"],
+      "outputs": ["审批列表", "审批记录"],
+      "flow": {"from": ["任务协作"], "to": ["报表看板"], "trigger": "manual"},
+      "fields": [
+        {"key": "subject", "label": "审批事由", "type": "text", "required": true, "source": "手工录入"},
+        {"key": "amount", "label": "涉及金额", "type": "money", "source": "手工录入"},
+        {"key": "applicant", "label": "申请人", "type": "text", "source": "系统自动"},
+        {"key": "status", "label": "审批状态", "type": "status", "source": "审批流"}
+      ],
+      "buttons": [
+        {"key": "approval.submit", "label": "提交审批", "triggers": "状态→待审, 通知审批人"},
+        {"key": "approval.review", "label": "审批处理", "triggers": "通过/驳回→回写状态+通知申请人"}
+      ],
+      "approval": {"required": true, "levels": 2, "approver": "主管→总监", "statuses": ["草稿", "待审", "通过", "驳回"]},
+      "permissions": {"view": ["管理员", "普通成员", "主管"], "edit": ["管理员", "成员"]},
+      "external_deps": [],
+      "mock_level": "L0"
+    },
+    {
+      "module_id": "dashboard",
+      "name": "报表看板",
+      "priority": "P1",
+      "owner_roles": ["主管", "管理员"],
+      "inputs": ["项目管理", "任务协作", "审批中心"],
+      "outputs": ["统计报表", "图表看板"],
+      "flow": {"from": ["项目管理", "任务协作", "审批中心"], "to": [], "trigger": "auto"},
+      "fields": [
+        {"key": "period", "label": "统计周期", "type": "text", "required": true, "source": "手工选择"},
+        {"key": "project_count", "label": "项目数", "type": "number", "source": "系统计算"},
+        {"key": "task_done", "label": "已完成任务", "type": "number", "source": "系统计算"},
+        {"key": "status", "label": "状态", "type": "status", "source": "系统自动"}
+      ],
+      "buttons": [
+        {"key": "dash.refresh", "label": "刷新数据", "triggers": "汇总各模块数据→更新看板"}
+      ],
+      "approval": {"required": false},
+      "permissions": {"view": ["管理员", "主管"], "edit": ["管理员"]},
+      "external_deps": [],
+      "mock_level": "L0"
+    }
+  ]
+}

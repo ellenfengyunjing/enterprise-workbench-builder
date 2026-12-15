@@ -10,7 +10,7 @@
     "label": "国内栈",
     "when": "用户在国内、要私有部署、数据敏感、面向国内同事/客户",
     "frontend": "Vue3 + Vite + Element Plus",
-    "backend": "Spring Boot 3.5 + MyBatis（单体，复用小清底座）",
+    "backend": "Spring Boot 3.5 + MyBatis（单体，通用底座）",
     "database": "MySQL 8.4（utf8mb4）",
     "compute": {
       "provider_primary": "腾讯云轻量应用服务器",

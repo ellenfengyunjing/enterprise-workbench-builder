@@ -1,0 +1,79 @@
+{
+  "_meta": {
+    "project": "通用业务工作台（示例）",
+    "note": "golden example：展示模块卡契约的标准写法，业务场景为通用的客户/订单/对账。全部为虚构示例数据，不对应任何真实客户。真实客户按此格式替换即可被 gen_demo.py 直接消费。",
+    "mock_level": "L0",
+    "source": "虚构示例 · 仅用于演示契约格式"
+  },
+  "modules": [
+    {
+      "module_id": "customer",
+      "name": "客户管理",
+      "priority": "P0",
+      "owner_roles": ["销售", "客服"],
+      "inputs": ["手工录入", "Excel 导入"],
+      "outputs": ["客户列表", "客户详情"],
+      "flow": {"from": [], "to": ["订单管理"], "trigger": "manual"},
+      "fields": [
+        {"key": "name", "label": "客户名称", "type": "text", "required": true, "source": "手工录入"},
+        {"key": "contact", "label": "联系人", "type": "text", "source": "手工录入"},
+        {"key": "region", "label": "所在地区", "type": "select", "options": ["华东", "华南", "华北", "海外"], "source": "手工录入"},
+        {"key": "level", "label": "客户等级", "type": "select", "options": ["A", "B", "C"], "source": "手工录入"},
+        {"key": "status", "label": "状态", "type": "status", "source": "系统自动"}
+      ],
+      "buttons": [
+        {"key": "customer.add", "label": "新增客户", "triggers": "打开新增表单→写入客户表"},
+        {"key": "customer.import", "label": "批量导入", "triggers": "上传Excel→校验→批量写入"}
+      ],
+      "approval": {"required": false},
+      "permissions": {"view": ["管理员", "普通成员"], "edit": ["管理员", "销售"]},
+      "external_deps": [],
+      "mock_level": "L0"
+    },
+    {
+      "module_id": "order",
+      "name": "订单管理",
+      "priority": "P0",
+      "owner_roles": ["销售", "主管"],
+      "inputs": ["客户管理", "手工录入"],
+      "outputs": ["订单列表", "对账数据源"],
+      "flow": {"from": ["客户管理"], "to": ["财务对账"], "trigger": "manual"},
+      "fields": [
+        {"key": "order_no", "label": "订单号", "type": "text", "required": true, "source": "系统自动生成"},
+        {"key": "customer", "label": "关联客户", "type": "select", "options": ["示例客户A", "示例客户B"], "source": "来自客户管理"},
+        {"key": "amount", "label": "订单金额", "type": "money", "source": "手工录入"},
+        {"key": "status", "label": "审批状态", "type": "status", "source": "审批流"}
+      ],
+      "buttons": [
+        {"key": "order.submit", "label": "提交审批", "triggers": "状态→待审, 通知审批人"},
+        {"key": "order.export", "label": "导出对账", "triggers": "生成Excel报表"}
+      ],
+      "approval": {"required": true, "levels": 1, "approver": "主管", "statuses": ["草稿", "待审", "通过", "驳回"]},
+      "permissions": {"view": ["管理员", "普通成员"], "edit": ["管理员", "销售"]},
+      "external_deps": [],
+      "mock_level": "L0"
+    },
+    {
+      "module_id": "finance",
+      "name": "财务对账",
+      "priority": "P1",
+      "owner_roles": ["财务"],
+      "inputs": ["订单管理"],
+      "outputs": ["对账报表", "差异清单"],
+      "flow": {"from": ["订单管理"], "to": [], "trigger": "manual"},
+      "fields": [
+        {"key": "period", "label": "对账周期", "type": "text", "required": true, "source": "手工选择"},
+        {"key": "total", "label": "应收合计", "type": "money", "source": "来自订单管理"},
+        {"key": "diff", "label": "差异", "type": "money", "source": "系统计算"},
+        {"key": "status", "label": "状态", "type": "status", "source": "系统自动"}
+      ],
+      "buttons": [
+        {"key": "finance.run", "label": "生成对账单", "triggers": "汇总订单→出报表+差异清单"}
+      ],
+      "approval": {"required": false},
+      "permissions": {"view": ["管理员", "财务"], "edit": ["管理员", "财务"]},
+      "external_deps": [],
+      "mock_level": "L0"
+    }
+  ]
+}
