@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "module-card.schema.json",
+  "title": "模块卡",
+  "description": "客户说的每个业务模块统一抽象成一张卡，与具体业务无关。gen_demo.py 与方案生成共用此契约。",
+  "type": "object",
+  "required": ["module_id", "name"],
+  "properties": {
+    "module_id": {
+      "type": "string",
+      "description": "英文短横线 id，如 customer-order",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "name": { "type": "string", "description": "客户原话模块名，如 客户管理" },
+    "owner_roles": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "主要使用者角色，如 老板/运营/客服/财务",
+      "default": []
+    },
+    "inputs": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "输入来源：手工填/上传文件/外部系统(注明哪个)/飞书表",
+      "default": []
+    },
+    "outputs": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "输出：列表/表单/报表/导出/触发动作",
+      "default": []
+    },
+    "flow": {
+      "type": "object",
+      "description": "数据流转",
+      "properties": {
+        "from": { "type": "array", "items": { "type": "string" }, "default": [] },
+        "to": { "type": "array", "items": { "type": "string" }, "default": [] },
+        "trigger": { "type": "string", "enum": ["manual", "auto", "schedule", "TBD"], "default": "TBD" }
+      }
+    },
+    "approval": {
+      "type": "object",
+      "description": "审批设置",
+      "properties": {
+        "required": { "type": "boolean", "default": false },
+        "levels": { "type": "integer", "minimum": 0, "default": 0 },
+        "approver": { "type": "string", "default": "" },
+        "statuses": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": ["草稿", "待审", "通过", "驳回"]
+        }
+      }
+    },
+    "permissions": {
+      "type": "object",
+      "description": "角色可见/可写",
+      "properties": {
+        "view": { "type": "array", "items": { "type": "string" }, "default": ["管理员", "普通成员"] },
+        "edit": { "type": "array", "items": { "type": "string" }, "default": ["管理员"] }
+      }
+    },
+    "fields": {
+      "type": "array",
+      "description": "核心字段，DEMO 与方案共用",
+      "items": {
+        "type": "object",
+        "required": ["key", "label"],
+        "properties": {
+          "key": { "type": "string", "description": "英文键" },
+          "label": { "type": "string", "description": "中文显示名" },
+          "type": {
+            "type": "string",
+            "enum": ["text", "number", "date", "select", "textarea", "money", "status"],
+            "default": "text"
+          },
+          "required": { "type": "boolean", "default": false },
+          "options": { "type": "array", "items": { "type": "string" }, "default": [] },
+          "source": { "type": "string", "description": "字段来源标注，DEMO 上显示", "default": "手工录入" }
+        }
+      },
+      "default": []
+    },
+    "buttons": {
+      "type": "array",
+      "description": "界面按钮，buttonKey 用于按钮↔Skill解耦",
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": { "type": "string", "description": "buttonKey，如 order.submit" },
+          "label": { "type": "string", "description": "按钮显示名" },
+          "triggers": { "type": "string", "description": "触发什么，DEMO 上标注", "default": "" }
+        },
+        "required": ["key", "label"]
+      },
+      "default": []
+    },
+    "external_deps": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "外部依赖：MCP/Skill/API/飞书表",
+      "default": []
+    },
+    "mock_level": {
+      "type": "string",
+      "enum": ["L0", "L1", "L2", "L3"],
+      "description": "当前 MOCK 等级；DEMO 恒为 L0",
+      "default": "L0"
+    },
+    "priority": {
+      "type": "string",
+      "enum": ["P0", "P1", "P2"],
+      "description": "开发优先级，P0 为 golden path",
+      "default": "P1"
+    }
+  }
+}

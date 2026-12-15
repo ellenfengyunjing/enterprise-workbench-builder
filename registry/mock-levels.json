@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MOCK 四级规范",
+  "description": "所有产物强制标注 mockLevel，绝不把 MOCK 说成真实跑通。沿用小清工作台的 MOCK 分级基因。",
+  "levels": [
+    {
+      "level": "L0",
+      "name": "假数据",
+      "desc": "纯前端假数据，零后端零接口",
+      "typical_stage": "方案 + HTML DEMO 阶段（恒为 L0）",
+      "allows_write": false,
+      "requires_key": false,
+      "claim_rule": "必须明确说这是 DEMO/假数据，不得说'已跑通'"
+    },
+    {
+      "level": "L1",
+      "name": "只读真实",
+      "desc": "接真实数据源，但只读，不写入",
+      "typical_stage": "MVP 上线初期",
+      "allows_write": false,
+      "requires_key": "只读凭据",
+      "claim_rule": "可说'已接入真实数据（只读）'，不得说'自动化闭环'"
+    },
+    {
+      "level": "L2",
+      "name": "受限写",
+      "desc": "可写但有限制：需人工确认/白名单/限额",
+      "typical_stage": "逐模块解锁",
+      "allows_write": true,
+      "write_guard": "人工审批或白名单或额度上限",
+      "claim_rule": "说明写入范围与限制条件"
+    },
+    {
+      "level": "L3",
+      "name": "全自动",
+      "desc": "全自动运行，无人工干预",
+      "typical_stage": "客户确认逻辑稳定后",
+      "allows_write": true,
+      "write_guard": "需客户明确授权 + 预算护栏 + 异常告警",
+      "claim_rule": "可说'全自动'，但须说明适用场景与异常处理"
+    }
+  ],
+  "rules": {
+    "demo_always_l0": true,
+    "artifact_must_carry_level": "每个交付产物/接口/脚本输出必须带 mockLevel 字段",
+    "progression": "L0→L1→L2→L3 逐级解锁，客户确认一级再进下一级",
+    "no_false_claim": "严禁把 L0/L1 说成'全自动跑通'或编造效率数字",
+    "audit": "每次等级变更写入 decision-log.md"
+  }
+}

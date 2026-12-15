@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>客户运营工作台（模拟DEMO） · 交互 DEMO（MOCK=L0）</title>
+<style>
+:root{--bg:#f5f6f8;--card:#fff;--ink:#1f2329;--sub:#646a73;--line:#e5e6eb;--brand:#3370ff;--warn:#ff7d00;--ok:#00b42a}
+*{box-sizing:border-box}body{margin:0;font:14px/1.6 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#1f2329;color:#fff;padding:14px 22px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+header h1{font-size:17px;margin:0;font-weight:600}
+.tag{background:#ff7d00;color:#fff;font-size:11px;padding:2px 8px;border-radius:10px}
+.hdr-right{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:12px;color:#c9cdd4}
+.hdr-right select{padding:4px 8px;border-radius:6px;border:1px solid #4e5359;background:#2a2e33;color:#fff}
+.wrap{display:flex;min-height:calc(100vh - 52px)}
+nav{width:210px;background:#fff;border-right:1px solid var(--line);padding:16px 0;flex-shrink:0}
+nav .navtitle{font-size:11px;color:var(--sub);padding:0 18px 8px;letter-spacing:1px}
+.navitem{display:block;padding:10px 18px;color:var(--ink);text-decoration:none;border-left:3px solid transparent}
+.navitem:hover{background:#f2f5ff;border-left-color:var(--brand);color:var(--brand)}
+.p0{font-size:10px;background:#e8f3ff;color:var(--brand);padding:1px 5px;border-radius:6px;margin-left:4px}
+main{flex:1;padding:22px 28px;max-width:1100px}
+.tip{background:#fff8e6;border:1px solid #ffe0a3;color:#8a5a00;padding:10px 14px;border-radius:8px;margin-bottom:18px;font-size:13px}
+.module{background:var(--card);border:1px solid var(--line);border-radius:10px;margin-bottom:20px;overflow:hidden}
+.mhead{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px}
+.mhead h2{font-size:16px;margin:0}.meta{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.pill{font-size:11px;background:#e8f3ff;color:var(--brand);padding:2px 8px;border-radius:10px}
+.pill.gray{background:#f2f3f5;color:var(--sub)}
+.mbanner{background:#fafbfc;border-bottom:1px solid var(--line);padding:9px 18px;display:flex;gap:20px;flex-wrap:wrap;font-size:12px;color:var(--sub)}
+.fields{padding:16px 18px;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px 18px}
+.field input,.field select,.field textarea{width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);font-size:13px}
+.flabel{font-size:12px;color:var(--sub);margin-bottom:5px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.req{color:red}.src{font-size:10px;color:#86909c;background:#f2f3f5;padding:1px 5px;border-radius:4px}
+.badge{font-size:11px;padding:3px 9px;border-radius:10px;display:inline-block}
+.badge-warn{background:#fff3e8;color:var(--warn)}.badge-ok{background:#e8ffea;color:var(--ok)}
+.actions{padding:12px 18px 18px;border-top:1px dashed var(--line)}
+.approve{font-size:12px;color:var(--sub);margin-bottom:10px}
+.flow{margin-top:6px;display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.flow-node{background:#f2f3f5;padding:3px 9px;border-radius:5px}
+.tiny{font-size:11px;padding:3px 8px;border:1px solid var(--line);background:#fff;border-radius:5px;cursor:pointer}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap}
+.act{background:var(--brand);color:#fff;border:0;padding:8px 14px;border-radius:6px;cursor:pointer;font-size:13px;text-align:left}
+.trig{display:block;font-size:10px;opacity:.85;font-weight:400}
+.muted{color:var(--sub)}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#1f2329;color:#fff;padding:10px 18px;border-radius:8px;opacity:0;transition:.25s;pointer-events:none;font-size:13px;z-index:99}
+footer{text-align:center;color:var(--sub);font-size:11px;padding:18px}
+</style></head><body>
+<header>
+  <h1>客户运营工作台（模拟DEMO） <span class="tag">交互 DEMO · MOCK=L0 · 假数据</span></h1>
+  <div class="hdr-right">
+    <label>切换角色视角：</label>
+    <select id="roleSel"><option value="管理员">管理员</option><option value="普通成员">普通成员</option><option value="老板">老板</option><option value="运营">运营</option><option value="采购">采购</option><option value="物流">物流</option><option value="财务">财务</option></select>
+  </div>
+</header>
+<div class="wrap">
+  <nav><div class="navtitle">业务模块</nav><a href="#mod-amz_ops" class="navitem">亚马逊运营 <span class="p0">核心</span></a><a href="#mod-forwarder" class="navitem">货代管理 <span class="p0">核心</span></a><a href="#mod-logistics" class="navitem">物流管理 <span class="p0">核心</span></a><a href="#mod-finance" class="navitem">财务对账</a></nav>
+  <main>
+    <div class="tip">👀 这是<strong>交互确认用的 DEMO</strong>：点导航看各模块、填字段、点按钮、切审批状态、切角色视角。全部是假数据，只确认「模块齐不齐 / 字段够不够 / 审批权限流转对不对」，不用管样式。哪里不对直接反馈，我会出新版本。</div>
+    <section class="module" id="mod-amz_ops" data-module>
+      <div class="mhead">
+        <h2>亚马逊运营</h2>
+        <div class="meta">
+          <span class="pill">P0</span>
+          <span class="pill gray">使用者:运营</span>
+          <span class="pill gray">MOCK:L0</span>
+        </div>
+      </div>
+      <div class="mbanner">
+        <span>使用者：运营</span>
+        <span>数据流转：— → 本模块 → 财务对账</span>
+        <span>可见角色：管理员、普通成员、老板 ｜ 可编辑：管理员、运营</span>
+        <span>外部依赖：广告分析Skills、卖家精灵MCP</span>
+      </div>
+      <div class="fields"><div class="field"><div class="flabel">SKU <span class="req">*</span><span class="src">来源:手工录入</span></div><input type="text" placeholder="假数据演示"></div><div class="field"><div class="flabel">店铺<span class="src">来源:手工录入</span></div><select><option>请选择</option><option>美国站</option><option>欧洲站</option><option>日本站</option></select></div><div class="field"><div class="flabel">订单量<span class="src">来源:Excel导入</span></div><input type="text" placeholder="123"></div><div class="field"><div class="flabel">ACOS<span class="src">来源:Excel导入</span></div><input type="text" placeholder="假数据演示"></div><div class="field"><div class="flabel">状态<span class="src">来源:系统自动</span></div><span class="badge badge-warn" data-status>草稿</span></div></div>
+      <div class="actions"><div class="approve muted">✓ 无需审批，提交即生效</div><div class="btnrow"><button class="act" data-btn="amz.import" data-trig="Excel→解析订单/广告/库存→写库">导入报表<span class="trig">↳ Excel→解析订单/广告/库存→写库</span></button><button class="act" data-btn="amz.check" data-trig="ACOS/库存阈值→调用广告诊断Skill→预警">异常扫描<span class="trig">↳ ACOS/库存阈值→调用广告诊断Skill→预警</span></button></div></div>
+    </section><section class="module" id="mod-forwarder" data-module>
+      <div class="mhead">
+        <h2>货代管理</h2>
+        <div class="meta">
+          <span class="pill">P0</span>
+          <span class="pill gray">使用者:采购、物流</span>
+          <span class="pill gray">MOCK:L0</span>
+        </div>
+      </div>
+      <div class="mbanner">
+        <span>使用者：采购、物流</span>
+        <span>数据流转：— → 本模块 → 物流管理</span>
+        <span>可见角色：管理员、普通成员 ｜ 可编辑：管理员、采购</span>
+        <span>外部依赖：无</span>
+      </div>
+      <div class="fields"><div class="field"><div class="flabel">货代名称 <span class="req">*</span><span class="src">来源:手工录入</span></div><input type="text" placeholder="假数据演示"></div><div class="field"><div class="flabel">线路<span class="src">来源:手工录入</span></div><select><option>请选择</option><option>美森快船</option><option>盐田普船</option><option>空运</option></select></div><div class="field"><div class="flabel">报价<span class="src">来源:Excel导入</span></div><input type="text" placeholder="0.00"></div><div class="field"><div class="flabel">状态<span class="src">来源:系统自动</span></div><span class="badge badge-warn" data-status>草稿</span></div></div>
+      <div class="actions"><div class="approve muted">✓ 无需审批，提交即生效</div><div class="btnrow"><button class="act" data-btn="fwd.add" data-trig="录入档案+报价→写库">新增货代<span class="trig">↳ 录入档案+报价→写库</span></button><button class="act" data-btn="fwd.compare" data-trig="按线路汇总报价→排序出比价表">生成比价表<span class="trig">↳ 按线路汇总报价→排序出比价表</span></button></div></div>
+    </section><section class="module" id="mod-logistics" data-module>
+      <div class="mhead">
+        <h2>物流管理</h2>
+        <div class="meta">
+          <span class="pill">P0</span>
+          <span class="pill gray">使用者:物流</span>
+          <span class="pill gray">MOCK:L0</span>
+        </div>
+      </div>
+      <div class="mbanner">
+        <span>使用者：物流</span>
+        <span>数据流转：货代管理 → 本模块 → 财务对账</span>
+        <span>可见角色：管理员、普通成员、老板 ｜ 可编辑：管理员、物流</span>
+        <span>外部依赖：物流查询接口</span>
+      </div>
+      <div class="fields"><div class="field"><div class="flabel">运单号 <span class="req">*</span><span class="src">来源:手工录入</span></div><input type="text" placeholder="假数据演示"></div><div class="field"><div class="flabel">承运货代<span class="src">来源:关联货代管理</span></div><input type="text" placeholder="假数据演示"></div><div class="field"><div class="flabel">物流状态<span class="src">来源:接口同步</span></div><span class="badge badge-warn" data-status>草稿</span></div><div class="field"><div class="flabel">签收时间<span class="src">来源:接口同步</span></div><input type="text" placeholder="假数据演示"></div></div>
+      <div class="actions"><div class="approve muted">✓ 无需审批，提交即生效</div><div class="btnrow"><button class="act" data-btn="log.track" data-trig="运单号→调用物流接口→回写状态">批量查轨迹<span class="trig">↳ 运单号→调用物流接口→回写状态</span></button><button class="act" data-btn="log.alert" data-trig="超时未签收→生成异常件列表">异常件预警<span class="trig">↳ 超时未签收→生成异常件列表</span></button></div></div>
+    </section><section class="module" id="mod-finance" data-module>
+      <div class="mhead">
+        <h2>财务对账</h2>
+        <div class="meta">
+          <span class="pill">P1</span>
+          <span class="pill gray">使用者:财务、老板</span>
+          <span class="pill gray">MOCK:L0</span>
+        </div>
+      </div>
+      <div class="mbanner">
+        <span>使用者：财务、老板</span>
+        <span>数据流转：亚马逊运营、物流管理 → 本模块 → —</span>
+        <span>可见角色：管理员、财务、老板 ｜ 可编辑：管理员、财务</span>
+        <span>外部依赖：亚马逊运营、物流管理</span>
+      </div>
+      <div class="fields"><div class="field"><div class="flabel">对账周期 <span class="req">*</span><span class="src">来源:手工录入</span></div><input type="text" placeholder="假数据演示"></div><div class="field"><div class="flabel">平台回款<span class="src">来源:Excel导入</span></div><input type="text" placeholder="0.00"></div><div class="field"><div class="flabel">货代费用<span class="src">来源:货代管理</span></div><input type="text" placeholder="0.00"></div><div class="field"><div class="flabel">差异<span class="src">来源:系统计算</span></div><input type="text" placeholder="0.00"></div><div class="field"><div class="flabel">审批状态<span class="src">来源:审批流</span></div><span class="badge badge-warn" data-status>草稿</span></div></div>
+      <div class="actions"><div class="approve"><b>⚑ 需要审批</b>（1 级 · 老板）
+            <div class="flow"><span class="flow-node">草稿</span><span class="flow-node"> → </span><span class="flow-node">待审</span><span class="flow-node"> → </span><span class="flow-node">通过</span><span class="flow-node"> → </span><span class="flow-node">驳回</span> <button class="tiny" data-approve>切换状态</button></div></div><div class="btnrow"><button class="act" data-btn="fin.reconcile" data-trig="回款+费用+订单→自动核对→出差异表">生成对账单<span class="trig">↳ 回款+费用+订单→自动核对→出差异表</span></button><button class="act" data-btn="fin.submit" data-trig="状态→待审, 通知老板">提交审批<span class="trig">↳ 状态→待审, 通知老板</span></button></div></div>
+    </section>
+  </div>
+  <footer>生成时间 2026-12-15 13:29 ｜ MOCK=L0 ｜ 由 enterprise-workbench-builder 生成 ｜ 非最终界面</footer>
+</div>
+<div id="toast"></div>
+<script>
+function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.style.opacity=1;clearTimeout(window._tt);window._tt=setTimeout(()=>t.style.opacity=0,1800)}
+document.querySelectorAll('[data-btn]').forEach(b=>b.addEventListener('click',()=>{
+  var t=b.getAttribute('data-trig');toast('【演示】'+b.childNodes[0].textContent.trim()+(t?' → '+t:'（演示动作，未接后端）'));
+}));
+document.querySelectorAll('[data-approve]').forEach(b=>b.addEventListener('click',()=>{
+  var s=b.closest('.approve').querySelector('[data-status]');
+  var arr=['草稿','待审','通过','驳回'];var i=arr.indexOf(s.textContent);s.textContent=arr[(i+1)%arr.length];
+  s.className=(['通过'].includes(s.textContent)?'badge badge-ok':'badge badge-warn');
+  toast('审批状态切换为：'+s.textContent+'（演示）');
+}));
+document.getElementById('roleSel').addEventListener('change',e=>{
+  toast('已切换到「'+e.target.value+'」视角（演示：实际权限以方案确认为准）');
+});
+</script></body></html>
